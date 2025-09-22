@@ -1,0 +1,27 @@
+# Protección del sistema Animalia
+RewriteEngine On
+
+# Redirigir a index.php si se accede al directorio raíz
+DirectoryIndex index.php
+
+# Proteger archivos sensibles
+<Files "db.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "*.sql">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Configuración de seguridad
+ServerSignature Off
+Options -Indexes
+
+# Headers de seguridad
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
